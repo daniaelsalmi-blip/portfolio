@@ -1517,6 +1517,47 @@
         display: block;
       }
 
+      /* About: every text block sits on its own rounded box in the page colour, so no snow shows behind text */
+      #about .ab-title,
+      #about .ab-quote,
+      #about .ab-intro,
+      #about .ab-edu,
+      #about .ab-exp,
+      #about .ab-lang,
+      #about .ab-hard,
+      #about .sec-label {
+        background: var(--background);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+      }
+      #about .ab-title,
+      #about .ab-quote {
+        width: fit-content;
+        max-width: 100%;
+        margin-inline: auto;
+        padding: clamp(6px, 1vw, 12px) clamp(20px, 3vw, 40px);
+      }
+      #about .ab-quote {
+        max-width: min(100%, 34ch);
+      }
+      /* Arabic letters hang lower (ي، ج، م): extra room at the bottom of the title box */
+      :lang(ar) #about .ab-title {
+        padding-block: clamp(10px, 1.4vw, 16px) clamp(26px, 3.4vw, 40px);
+      }
+      #about .ab-intro,
+      #about .ab-edu,
+      #about .ab-exp,
+      #about .ab-lang {
+        padding: clamp(18px, 2.6vw, 30px);
+      }
+      #about .ab-intro p:last-child {
+        margin-bottom: 0;
+      }
+      #about .sec-label {
+        padding: 6px 14px;
+        border-radius: 999px;
+      }
+
       /* Hard skills: rounded, clipped block with a floating-lines canvas behind floating pills */
       .ab-hard {
         position: relative;
@@ -4397,43 +4438,6 @@
             bindTex(cp, "uSnow", 0, snow.texture);
             bindTex(cp, "uGlowMap", 1, up[0].texture);
             run(cp, null, canvas.width, canvas.height);
-            clearTextHoles();
-          }
-          // Keep every text in the slide clear: cut a padded hole out of the snow around each text line
-          // (and around the whole Hard skills box, which has its own animated background).
-          var HOLE_PAD = 10;
-          var holeEls = section.querySelectorAll(
-            ".sec-label .label, .ab-title, .ab-quote, .ab-intro p, .ab-h, .ab-entry, .ab-courses .ab-date, .ab-hard",
-          );
-          var range = document.createRange();
-          function clearTextHoles() {
-            var base = section.getBoundingClientRect(),
-              r = view.ratio,
-              H = canvas.height;
-            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-            gl.enable(gl.SCISSOR_TEST);
-            gl.clearColor(0, 0, 0, 0);
-            for (var i = 0; i < holeEls.length; i++) {
-              var el = holeEls[i],
-                rects;
-              if (el.classList.contains("ab-hard")) rects = [el.getBoundingClientRect()];
-              else {
-                range.selectNodeContents(el);
-                rects = range.getClientRects();
-              }
-              for (var j = 0; j < rects.length; j++) {
-                var b = rects[j];
-                if (!b.width || !b.height) continue;
-                var pad = el.classList.contains("ab-hard") ? 0 : HOLE_PAD;
-                var x = Math.floor((b.left - base.left - pad) * r),
-                  y = Math.floor((b.top - base.top - pad) * r);
-                var w = Math.ceil((b.width + pad * 2) * r),
-                  h = Math.ceil((b.height + pad * 2) * r);
-                gl.scissor(x, H - y - h, w, h);
-                gl.clear(gl.COLOR_BUFFER_BIT);
-              }
-            }
-            gl.disable(gl.SCISSOR_TEST);
           }
           function frame(now) {
             raf = 0;
