@@ -56,7 +56,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Imbue:wght@400&family=Mirza:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Imbue:wght@400&family=Mirza:wght@400;700&family=Markazi+Text:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -284,8 +284,8 @@
 
       /* Arabic: one Arabic face for every role, roomier leading, no letter-spacing (mirror of globals.css) */
       :root[lang="ar"] {
-        --font-display: "Mirza", "Noto Naskh Arabic", serif;
-        --font-body: "Noto Naskh Arabic", "Times New Roman", serif;
+        --font-display: "Mirza", "Markazi Text", serif;
+        --font-body: "Markazi Text", "Times New Roman", serif;
         --leading-display-xl: 1.15;
         --leading-display: 1.2;
         --leading-heading: 1.25;
@@ -5163,7 +5163,7 @@
                 document.fonts.load('400 1em "Imbue"', "daniaelsalme"),
                 document.fonts.load('500 1em "Spectral"'),
                 document.fonts.load('400 1em "Spectral"'),
-                root.lang === "ar" ? document.fonts.load('400 1em "Noto Naskh Arabic"', "ا") : null,
+                root.lang === "ar" ? document.fonts.load('400 1em "Markazi Text"', "ا") : null,
                 root.lang === "ar" ? document.fonts.load('700 1em "Mirza"', "ا") : null,
               ]).then(function () {
                 return document.fonts.ready;
