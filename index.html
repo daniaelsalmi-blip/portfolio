@@ -443,22 +443,25 @@
         background: transparent;
         cursor: pointer;
         transition:
-          transform 0.3s var(--ease),
-          background-color 0.3s,
-          color 0.3s;
+          transform 160ms var(--ease),
+          background-color 150ms ease,
+          color 150ms ease;
       }
       .btn .arrow {
         display: inline-block;
         transition: transform 0.3s var(--ease);
       }
-      .btn:hover {
-        transform: translateY(-2px);
-      }
-      .btn:hover .arrow {
-        transform: translateX(4px);
-      }
-      .btn:hover .arrow.down {
-        transform: translateY(3px);
+      /* Hover moves only with a mouse: on touch a tap would leave them stuck */
+      @media (hover: hover) and (pointer: fine) {
+        .btn:hover {
+          transform: translateY(-2px);
+        }
+        .btn:hover .arrow {
+          transform: translateX(4px);
+        }
+        .btn:hover .arrow.down {
+          transform: translateY(3px);
+        }
       }
       .btn-primary {
         background: var(--primary);
@@ -544,8 +547,8 @@
         gap: 8px;
       }
       .icon-btn {
-        width: 42px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
         border-radius: var(--radius-circle);
         border: 1px solid var(--border);
         background: transparent;
@@ -553,7 +556,9 @@
         display: inline-grid;
         place-items: center;
         cursor: pointer;
-        transition: border-color 0.3s;
+        transition:
+          border-color 0.3s,
+          transform 160ms var(--ease);
       }
       .icon-btn:hover {
         border-color: var(--foreground);
@@ -726,9 +731,9 @@
           margin-top: 32px;
         }
       } /* clear the cherry sticker on phones */
-      .hero-actions .btn:active,
-      .hero-icon:active {
-        transform: translateY(0);
+      /* Press feedback: a quick, small squeeze on everything pressable */
+      :is(.btn, .hero-icon, .icon-btn, .lang-btn):active {
+        transform: scale(0.97);
       }
       .hero-icon {
         position: relative;
@@ -742,12 +747,16 @@
         background: var(--background);
         color: var(--foreground);
         transition:
-          transform 0.3s var(--ease),
-          background-color 0.3s,
-          color 0.3s;
+          transform 160ms var(--ease),
+          background-color 150ms ease,
+          color 150ms ease;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .hero-icon:hover {
+          transform: translateY(-2px);
+        }
       }
       .hero-icon:hover {
-        transform: translateY(-2px);
         background: var(--primary);
         color: var(--primary-foreground);
         border-color: var(--primary);
@@ -1015,11 +1024,17 @@
       [dir="rtl"] .pi-name {
         background-position: right bottom;
       }
-      .pi:hover .pi-cut,
       .pi:focus-visible .pi-cut {
         translate: 0 -8px;
         scale: 1.04;
         rotate: 0deg;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .pi:hover .pi-cut {
+          translate: 0 -8px;
+          scale: 1.04;
+          rotate: 0deg;
+        }
       }
       .pi:hover .pi-name,
       .pi:focus-visible .pi-name {
@@ -1113,18 +1128,19 @@
         opacity: 0;
         visibility: hidden;
         translate: 0 24px;
+        /* Closing is a quick fade (no slide back); opening is a little slower */
         transition:
-          opacity 0.45s var(--ease),
-          translate 0.45s var(--ease),
-          visibility 0s linear 0.45s;
+          opacity 200ms var(--ease),
+          translate 0s linear 200ms,
+          visibility 0s linear 200ms;
       }
       .pd-view.open {
         opacity: 1;
         visibility: visible;
         translate: none;
         transition:
-          opacity 0.45s var(--ease),
-          translate 0.45s var(--ease),
+          opacity 400ms var(--ease),
+          translate 400ms var(--ease),
           visibility 0s;
       }
       /* Lock only the root: overflow on <body> would make it a scroll box of its own and
@@ -1155,6 +1171,11 @@
         .js .star-intro {
           display: none;
         }
+      }
+      /* Seen this visit already: no loader or star */
+      html.intro-seen .loader,
+      html.intro-seen .star-intro {
+        display: none;
       }
       html.intro-lock,
       html.intro-lock body {
@@ -1277,12 +1298,12 @@
       @keyframes pd-in {
         from {
           opacity: 0;
-          translate: 0 16px;
+          translate: 0 8px;
         }
       }
       @media (prefers-reduced-motion: no-preference) {
         .pd-swap {
-          animation: pd-in 0.45s var(--ease);
+          animation: pd-in 250ms var(--ease);
         }
       }
 
@@ -1315,7 +1336,7 @@
       .ab-quote {
         font-family: var(--font-body);
         font-size: var(--font-size-title);
-        line-height: var(--leading-title);
+        line-height: var(--leading-snug);
         letter-spacing: var(--tracking-display);
         color: var(--muted-foreground);
         text-align: center;
@@ -1703,7 +1724,7 @@
         width: 100%;
         height: 100%;
         transform-style: preserve-3d;
-        transition: transform 0.7s var(--ease);
+        transition: transform 500ms cubic-bezier(0.77, 0, 0.175, 1);
       }
       .ce-flip.is-flipped .flip-inner {
         transform: rotateY(180deg);
@@ -1962,18 +1983,18 @@
       @media (prefers-reduced-motion: no-preference) {
         .js .reveal {
           opacity: 0;
-          transform: translateY(60px);
-          filter: blur(10px);
+          transform: translateY(16px);
+          filter: blur(4px);
           transition:
-            opacity 1s var(--ease),
-            transform 1s var(--ease),
-            filter 1s var(--ease);
+            opacity 600ms var(--ease),
+            transform 600ms var(--ease),
+            filter 400ms var(--ease);
           transition-delay: var(--d, 0ms);
         }
         .js .reveal.in {
           opacity: 1;
           transform: none;
-          filter: blur(0);
+          filter: none;
         }
 
         .js .hero-statement .w > span {
@@ -1987,9 +2008,9 @@
 
         .js .pop {
           opacity: 0;
-          transform: scale(0.2) rotate(-90deg);
+          transform: scale(0.8) rotate(-30deg);
           transition:
-            transform 0.6s var(--spring),
+            transform 0.45s var(--spring),
             opacity 0.3s ease;
           transition-delay: var(--pd, 350ms);
         }
@@ -2001,9 +2022,9 @@
 
         .js .sticker {
           opacity: 0;
-          scale: 0.2;
+          scale: 0.85;
           transition:
-            scale 0.6s var(--spring),
+            scale 0.45s var(--spring),
             opacity 0.3s ease;
           transition-delay: var(--pd, 400ms);
         }
@@ -2036,7 +2057,7 @@
 
       /* ---------- Language switcher (EN | AR) ---------- */
       .lang-btn {
-        height: 42px;
+        height: 44px;
         padding: 0 14px;
         display: inline-flex;
         align-items: center;
@@ -2049,7 +2070,8 @@
         letter-spacing: var(--tracking-label);
         transition:
           border-color 0.3s,
-          color 0.3s;
+          color 0.3s,
+          transform 160ms var(--ease);
       }
       .lang-btn:hover {
         border-color: var(--foreground);
@@ -2061,9 +2083,6 @@
       .lang-btn [data-lang].active {
         color: var(--foreground);
         font-weight: var(--font-weight-semibold);
-      }
-      .lang-btn:active {
-        transform: translateY(1px);
       }
 
       /* Fade while the language swaps */
@@ -2156,7 +2175,13 @@
       <rect x="0" y="0" width="100%" height="100%" fill="currentColor" mask="url(#starIntroMask)" />
     </svg>
     <script>
-      document.documentElement.classList.add("intro-lock");
+      // The loader + star intro play once per visit; reloads and later pages skip straight in
+      try {
+        if (sessionStorage.getItem("introSeen")) document.documentElement.classList.add("intro-seen");
+        else document.documentElement.classList.add("intro-lock");
+      } catch (e) {
+        document.documentElement.classList.add("intro-lock");
+      }
     </script>
 
     <div class="loader" aria-hidden="true">
@@ -2489,17 +2514,17 @@
                   ><span data-i18n="about.hardSkills">Hard skills</span>
                 </h3>
                 <ul class="ab-chips">
-                  <li>Figma</li>
-                  <li>HTML</li>
-                  <li>CSS</li>
-                  <li>JavaScript</li>
-                  <li>Git</li>
-                  <li>Claude AI</li>
-                  <li>Front-end Development</li>
-                  <li>UI Design</li>
-                  <li>Prototyping</li>
-                  <li>AI-assisted Development (Claude)</li>
-                  <li>Arduino</li>
+                  <li lang="en" dir="ltr">Figma</li>
+                  <li lang="en" dir="ltr">HTML</li>
+                  <li lang="en" dir="ltr">CSS</li>
+                  <li lang="en" dir="ltr">JavaScript</li>
+                  <li lang="en" dir="ltr">Git</li>
+                  <li lang="en" dir="ltr">Claude AI</li>
+                  <li lang="en" dir="ltr">Front-end Development</li>
+                  <li lang="en" dir="ltr">UI Design</li>
+                  <li lang="en" dir="ltr">Prototyping</li>
+                  <li lang="en" dir="ltr">AI-assisted Development (Claude)</li>
+                  <li lang="en" dir="ltr">Arduino</li>
                   <li data-i18n="about.skillDrawing">Drawing &amp; Visual Arts</li>
                 </ul>
               </div>
@@ -2547,7 +2572,7 @@
             </div>
             <ul class="ce-grid">
               <li class="ce-item reveal">
-                <div class="ce-flip" tabindex="0" role="button" aria-pressed="false">
+                <div class="ce-flip" tabindex="0" role="button" aria-pressed="false" aria-labelledby="ce1-name">
                   <div class="flip-inner">
                     <div class="flip-face flip-front">
                       <img
@@ -2588,11 +2613,11 @@
                     </div>
                   </div>
                 </div>
-                <h3 class="ce-name" data-i18n="certs.c1.title">Connect Program Certificate</h3>
+                <h3 class="ce-name" id="ce1-name" data-i18n="certs.c1.title">Connect Program Certificate</h3>
                 <p class="ce-meta" data-i18n="certs.c1.meta">Soliya · Dec 2023</p>
               </li>
               <li class="ce-item reveal">
-                <div class="ce-flip" tabindex="0" role="button" aria-pressed="false">
+                <div class="ce-flip" tabindex="0" role="button" aria-pressed="false" aria-labelledby="ce2-name">
                   <div class="flip-inner">
                     <div class="flip-face flip-front">
                       <img
@@ -2634,11 +2659,11 @@
                     </div>
                   </div>
                 </div>
-                <h3 class="ce-name" data-i18n="certs.c2.title">Certificate of Attendance</h3>
+                <h3 class="ce-name" id="ce2-name" data-i18n="certs.c2.title">Certificate of Attendance</h3>
                 <p class="ce-meta" data-i18n="certs.c2.meta">Sadeem High School · Feb 2023</p>
               </li>
               <li class="ce-item reveal">
-                <div class="ce-flip" tabindex="0" role="button" aria-pressed="false">
+                <div class="ce-flip" tabindex="0" role="button" aria-pressed="false" aria-labelledby="ce3-name">
                   <div class="flip-inner">
                     <div class="flip-face flip-front">
                       <img
@@ -2682,7 +2707,7 @@
                     </div>
                   </div>
                 </div>
-                <h3 class="ce-name" data-i18n="certs.c3.title">Sustainable Business Practices</h3>
+                <h3 class="ce-name" id="ce3-name" data-i18n="certs.c3.title">Sustainable Business Practices</h3>
                 <p class="ce-meta" data-i18n="certs.c3.meta">Hive Space · Libya Start Up</p>
               </li>
             </ul>
@@ -2738,7 +2763,7 @@
             </ul>
             <footer class="footer label muted">
               <span>DE ©2026</span>
-              <a class="ulink" href="#top"><span data-i18n="footer.top">Back to top</span> ↑</a>
+              <a class="ulink" href="#top"><span data-i18n="footer.top">Back to top</span> <span aria-hidden="true">↑</span></a>
             </footer>
           </div>
         </div>
@@ -2755,8 +2780,18 @@
     ></div>
 
     <!-- GSAP + ScrollTrigger: entrance animation for the project cards -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+      integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
     <script>
       (function () {
         var root = document.documentElement;
@@ -3651,11 +3686,12 @@
           gsap.registerPlugin(ScrollTrigger);
           gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", function () {
             gsap.from(".card", {
-              y: 40,
+              y: 24,
               opacity: 0,
-              duration: 0.6,
-              ease: "power2.out",
-              stagger: 0.1,
+              duration: 0.5,
+              ease: "power4.out",
+              stagger: { each: 0.06, ease: "power1.in" },
+              clearProps: "transform,opacity",
               scrollTrigger: { trigger: "#projectGrid", start: "top 80%", once: true },
             });
           }); // with reduced motion nothing is registered, so the cards simply appear
@@ -3698,7 +3734,6 @@
             c.style.setProperty("--fd", (3.2 + r(12.9) * 2.6).toFixed(2) + "s");
             c.style.setProperty("--fy", (-(2 + r(78.2) * 2)).toFixed(1) + "px");
             c.style.setProperty("--fdl", (-r(37.7) * 4).toFixed(2) + "s");
-            c.tabIndex = 0;
           });
 
           // Repel: neighbours within 140px move up to 4px away from the pointer / focused pill
@@ -3745,13 +3780,6 @@
             });
             list.addEventListener("pointerleave", function (e) {
               if (e.pointerType !== "touch") clearRepel();
-            });
-            chips.forEach(function (c) {
-              c.addEventListener("focus", function () {
-                if (!paused)
-                  repel(c.offsetLeft + c.offsetWidth / 2, c.offsetTop + c.offsetHeight / 2, c);
-              });
-              c.addEventListener("blur", clearRepel);
             });
           }
           // Touch: a tap shows the hover state on that pill (and repels its neighbours)
@@ -5187,7 +5215,7 @@
         function playStarIntro() {
           var intro = document.getElementById("starIntro");
           var hole = document.getElementById("starIntroHole");
-          if (!intro || !hole || reduce || !window.gsap) {
+          if (!intro || !hole || reduce || introSeen || !window.gsap) {
             endStarIntro();
             return;
           }
@@ -5224,7 +5252,11 @@
             setTimeout(endStarIntro, 4500); // safety net: the overlay can never stay up if the animation stalls
           });
         }
-        if (reduce) {
+        var introSeen = root.classList.contains("intro-seen");
+        try {
+          sessionStorage.setItem("introSeen", "1");
+        } catch (e) {}
+        if (reduce || introSeen) {
           finish();
         } else {
           var start = null,
