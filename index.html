@@ -326,7 +326,7 @@
         font-family: var(--font-body);
         font-size: var(--font-size-body);
         line-height: var(--leading-body);
-        overflow-x: hidden;
+        overflow-x: clip; /* clip, not hidden: hidden makes <body> a scroll box while a project is open, which unsticks the header */
         transition:
           background-color 0.4s,
           color 0.4s;
@@ -1127,8 +1127,9 @@
           translate 0.45s var(--ease),
           visibility 0s;
       }
-      html.pd-lock,
-      html.pd-lock body {
+      /* Lock only the root: overflow on <body> would make it a scroll box of its own and
+         knock the sticky header off the top, leaving a gap above the project page */
+      html.pd-lock {
         overflow: hidden;
       }
 
@@ -3067,47 +3068,41 @@
         /* ---- Projects: ONE array drives the gallery AND the detail slides ----
      To add, remove or edit a project, change only this array.
      Text fields are { en, ar }. Years and tool names are not translated.
-     images[0] is the cover (gallery + detail hero); images[1..] fill the detail gallery. */
+     images[0] is the cover (gallery + detail hero); images[1..] fill the detail gallery.
+     An image may add focus: "x% y%" to choose which part stays visible when it is cropped. */
         var PROJECTS = [
-          /* PLACEHOLDER: replace with real project */
           {
             number: "01",
-            name: { en: "Bloom Café Branding", ar: "هوية مقهى بلوم" },
-            year: "2025",
-            role: { en: "Brand designer", ar: "مصممة الهوية البصرية" },
-            tools: ["Figma", "Illustrator", "Procreate"],
-            category: { en: "Branding", ar: "هوية بصرية" },
+            name: { en: "Tanima 360 Coworking Access System", ar: "نظام الدخول لمساحة العمل تنمية 360" },
+            year: "2026",
+            role: { en: "Full-stack developer & designer", ar: "مطوّرة ومصممة (الواجهة والخادم)" },
+            tools: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Hono", "shadcn/ui", "Claude AI"],
+            category: { en: "Web app", ar: "تطبيق ويب" },
             description: {
-              en: "A warm, hand-drawn identity for a neighbourhood café: logo, cups, menus and signage. The petal mark is drawn by hand and works everywhere from a stamp on a paper bag to a large window decal.",
-              ar: "هوية دافئة مرسومة يدويًا لمقهى في الحي، تشمل الشعار والأكواب وقوائم الطعام واللافتات. رُسمت علامة البتلة باليد لتعمل على ختم صغير فوق كيس ورقي كما تعمل على ملصق كبير لواجهة المحل.",
+              en: "A booking and check-in system for 360 Space, a coworking space in Benghazi. Subscribers sign in with their phone number, pick a date and see which seats, desks and meeting rooms are still free, and reception checks them in. The database makes double-booking impossible, even when ten people try to take the last seat at the same moment. It also has a My bookings page, an AI booking assistant, and works in Arabic and English.",
+              ar: "نظام حجز وتسجيل دخول لـ«فضاء 360»، مساحة عمل مشتركة في بنغازي. يسجّل المشترك دخوله برقم هاتفه، ويختار التاريخ فيرى المقاعد والمكاتب وقاعات الاجتماعات المتاحة، ثم يسجّل الاستقبال حضوره. تمنع قاعدة البيانات الحجز المزدوج تمامًا، حتى لو حاول عشرة أشخاص حجز آخر مقعد في اللحظة نفسها. ويضم صفحة «حجوزاتي» ومساعد حجز بالذكاء الاصطناعي، ويعمل بالعربية والإنجليزية.",
             },
             images: [
               {
-                src: "https://picsum.photos/seed/project1/800/800",
+                src: "projects/space360-booking.jpg",
+                focus: "80% 30%", // keep the right-aligned Arabic title and list in view
                 alt: {
-                  en: "Bloom Café coffee cup and paper bag with the petal logo",
-                  ar: "كوب قهوة وكيس ورقي يحملان شعار البتلة لمقهى بلوم",
+                  en: "360 Space booking page in Arabic: a date is picked and the list of spaces shows meeting rooms and seats with how many places are left",
+                  ar: "صفحة الحجز في فضاء 360: تم اختيار التاريخ وتظهر قائمة الأماكن بقاعات الاجتماعات والمقاعد وعدد الأماكن المتبقية",
                 },
               },
               {
-                src: "https://picsum.photos/seed/project1-2/800/600",
+                src: "projects/space360-my-bookings.jpg",
                 alt: {
-                  en: "Hand-drawn sketches of the Bloom petal logo",
-                  ar: "رسومات يدوية أولية لشعار البتلة",
+                  en: "My bookings page listing a meeting room and a seat booked for the same day, each with a cancel button",
+                  ar: "صفحة «حجوزاتي» وفيها قاعة اجتماعات ومقعد محجوزان لليوم نفسه مع زر إلغاء لكل حجز",
                 },
               },
               {
-                src: "https://picsum.photos/seed/project1-3/800/600",
+                src: "projects/space360-assistant.jpg",
                 alt: {
-                  en: "Bloom Café menu board in pink and cream",
-                  ar: "لوحة قائمة مقهى بلوم باللونين الوردي والكريمي",
-                },
-              },
-              {
-                src: "https://picsum.photos/seed/project1-4/800/600",
-                alt: {
-                  en: "Shop window with the large Bloom decal",
-                  ar: "واجهة المحل مع ملصق بلوم الكبير",
+                  en: "The AI booking assistant with suggested questions such as booking a seat for tomorrow or a meeting room for five people",
+                  ar: "مساعد الحجز بالذكاء الاصطناعي مع أسئلة مقترحة مثل حجز مقعد غدًا أو قاعة اجتماعات لخمسة أشخاص",
                 },
               },
             ],
@@ -3350,6 +3345,7 @@
           function picture(parent, image, w, h, alt) {
             var im = make("img", "", parent);
             im.src = image.src;
+            if (image.focus) im.style.objectPosition = image.focus; // optional: which part stays visible when cropped
             im.width = w;
             im.height = h;
             im.loading = "lazy";
